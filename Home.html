@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Music World</title>
+  <style>
+    body {
+      background :url('O.jpg') ;
+      
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      scroll-behavior: smooth;
+    }
+    header {
+      background-imgage:url();
+      padding: 20px;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h1 { margin: 0; font-size: 24px; }
+    nav a {
+      color: white;
+      margin: 0 50px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { color: #e94560; }
+    section {
+      min-height: 100vh;
+      padding: 100px 20px 50px;
+    }
+    #home {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    #music .track {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    #music button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #e94560;
+      color: white;
+      cursor: pointer;
+    }
+    #music button:hover { background: red; }
+    #about, #contact {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 6px;
+    }
+    .search-bar {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .search-bar input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎵 My Music World</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#music">Music</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Welcome to My Music World</h2>
+    <p>Stream & download your favorite tracks in one stylish place.</p>
+  </section>
+
+  <section id="music">
+    <h2>🎶 Music Library</h2>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search for songs...">
+    </div>
+    <div id="tracks">
+      <div class="track" data-title="Track 1">
+        <h3>Chub1na.ge ჩუბინა</h3>
+        <audio controls>
+          <source src="https://www.dropbox.com/scl/fi/754uo9kdj443yznfzos9m/Chub1na.ge-3.mp3?rlkey=4c0j48hhktxzywpzpoi95czfo&st=9tbo84pz&dl=0"type="audio/mpeg">
+        </audio>
+        <br>
+        <button onclick="downloadSong('https://www.dropbox.com/scl/fi/754uo9kdj443yznfzos9m/Chub1na.ge-3.mp3?rlkey=4c0j48hhktxzywpzpoi95czfo&st=9tbo84pz&dl=0')">⬇ Download</button>
+      </div>
+      <div class="track" data-title="Track 2">
+        <h3>Captain jacksparrow</h3>
+        <audio controls>
+          <source src='https://www.dropbox.com/scl/fi/tfxqdj1fmyh4dp4dinrqz/Jack-Sparrow-BGM-Ringtone-Download-MobCup.Com.Co.mp3?rlkey=aqu56imccsgtog90cuqnojkqc&st=t3vfos5f&dl=0'type="audio/mpeg">
+        </audio>
+        <br>
+        <button onclick="downloadsong('https://www.dropbox.com/scl/fi/tfxqdj1fmyh4dp4dinrqz/Jack-Sparrow-BGM-Ringtone-Download-MobCup.Com.Co.mp3?rlkey=aqu56imccsgtog90cuqnojkqc&st=t3vfos5f&dl=0')">⬇ Download</button>
+      </div>
+      <div class="track" data-title="Track 3">
+        <h3>Track 3 - Artist C</h3>
+        <audio controls>
+          < link href="https://drive.google.com/file/d/1Qv1_PJJLzsClv6Lrd9ULHipQUYus80Pw/view?usp=drivesdk" type="audio/mpeg">
+        </audio>
+        <br>
+        <button onclick="downloadSong('music/track3.mp3')">⬇ Download</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>This website is built for music lovers. Here you can listen to tracks, search, and download your favorites with one click.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <script>
+    // Search filter
+    document.getElementById(\"search\").addEventListener(\"input\", function() {
+      let filter = this.value.toLowerCase();
+      document.querySelectorAll(\".track\").forEach(track => {
+        let title = track.getAttribute(\"data-title\").toLowerCase();
+        track.style.display = title.includes(filter) ? \"block\" : \"none\";
+      });
+    });
+
+    // Download function
+    function downloadSong(file) {
+      let link = document.createElement(\"a\");
+      link.href = file;
+      link.download = file.split('/').pop();
+      link.click();
+    }
+  </script>
+</body>
+</html>
+
+#import <Foundation/Foundation.h>
+int main() {
+    @autoreleasepool {
+        NSLog(@"Hello World!");
+    }
+    return 0;
+}
+fun main() {
+    println("Hello World!")
+}
+using System;
+class Program {
+    static void Main() {
+        Console.WriteLine("Hello World!");
+    }
+}
